@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kash Homes | Commercial Real Estate Agency - Satellite Town, Lagos</title>
+<meta name="description" content="Kash Homes - 5.0 rated commercial real estate agency in Satellite Town, Lagos. Honest property sales, rentals and management.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{serif:['"Playfair Display"','serif'],sans:['Inter','sans-serif']},colors:{gold:'#C9A227',navy:'#0B1D2A'}}}}
+</script>
+<style>
+.hero{background:linear-gradient(rgba(11,29,42,.72),rgba(11,29,42,.55)),url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800') center/cover}
+.card img{transition:.5s}.card:hover img{transform:scale(1.08)}
+#preloader{position:fixed;inset:0;background:#0B1D2A;z-index:9999;display:flex;align-items:center;justify-content:center;color:#C9A227;font-family:serif;font-size:32px}
+</style>
+</head>
+<body class="font-sans bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100">
+
+<div id="preloader">KASH HOMES</div>
+
+<!-- TOP BAR -->
+<div class="bg-navy text-white text-sm py-2 px-4 flex flex-wrap justify-center md:justify-between gap-2">
+<span><i class="fa fa-location-dot text-gold"></i> 54 Olasanoye St, Satellite Town, Lagos</span>
+<span><i class="fa fa-clock text-gold"></i> Opens 8:00 AM &nbsp;|&nbsp; <a href="tel:+2348062292260" class="font-bold">0806 229 2260</a></span>
+</div>
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-950/95 backdrop-blur shadow">
+<div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+<a href="#" class="flex items-center gap-3">
+<div class="w-11 h-11 bg-navy text-gold grid place-items-center rounded-xl font-serif text-2xl font-bold">K</div>
+<div><p class="font-serif font-bold text-xl leading-none">KASH HOMES</p><p class="text-xs tracking-widest text-gold font-bold">REAL ESTATE • LAGOS</p></div>
+</a>
+<nav class="hidden md:flex gap-7 font-semibold">
+<a href="#home" class="hover:text-gold">Home</a><a href="#about" class="hover:text-gold">About</a>
+<a href="#properties" class="hover:text-gold">Properties</a><a href="#services" class="hover:text-gold">Services</a>
+<a href="#reviews" class="hover:text-gold">Reviews</a><a href="#contact" class="hover:text-gold">Contact</a>
+</nav>
+<div class="flex gap-2">
+<button onclick="document.documentElement.classList.toggle('dark')" class="w-10 h-10 rounded-full border"><i class="fa fa-moon"></i></button>
+<a href="https://wa.me/2348062292260?text=Hello%20Kash%20Homes,%20I%20need%20a%20property" target="_blank" class="hidden sm:block bg-gold text-navy font-bold px-5 py-2.5 rounded-full">Book Inspection</a>
+<button onclick="document.getElementById('mobile').classList.toggle('hidden')" class="md:hidden text-2xl px-2"><i class="fa fa-bars"></i></button>
+</div>
+</div>
+<div id="mobile" class="hidden md:hidden px-4 pb-4 flex flex-col gap-3 font-semibold">
+<a href="#about">About</a><a href="#properties">Properties</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero text-white">
+<div class="max-w-7xl mx-auto px-4 py-24 md:py-36">
+<div class="inline-flex bg-white/15 px-4 py-2 rounded-full font-bold text-sm">⭐ 5.0 Rating • 5 Google Reviews</div>
+<h1 class="font-serif text-5xl md:text-7xl font-bold mt-6 leading-tight">Honest Homes.<br><span class="text-gold">Trusted Deals.</span></h1>
+<p class="mt-5 text-lg max-w-2xl text-white/90">Kash Homes helps you buy, rent and manage commercial and residential properties in Satellite Town, Festac, Amuwo Odofin and across Lagos — with honesty that exceeds expectations.</p>
+<div class="mt-8 flex flex-wrap gap-3">
+<a href="#properties" class="bg-gold text-navy font-extrabold px-7 py-4 rounded-full">View Properties</a>
+<a href="https://wa.me/2348062292260" target="_blank" class="bg-green-600 font-bold px-7 py-4 rounded-full"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+<a href="tel:+2348062292260" class="bg-white text-navy font-bold px-7 py-4 rounded-full"><i class="fa fa-phone"></i> Call Now</a>
+</div>
+
+<!-- SEARCH -->
+<div class="mt-12 bg-white text-slate-800 rounded-2xl p-4 grid md:grid-cols-4 gap-3 shadow-2xl">
+<select id="type" class="border rounded-xl p-3"><option value="">Property Type</option><option>Duplex</option><option>Flat</option><option>Commercial</option><option>Land</option></select>
+<select id="area" class="border rounded-xl p-3"><option value="">Location</option><option>Satellite Town</option><option>Festac Town</option><option>Amuwo Odofin</option><option>Lagos</option></select>
+<select id="deal" class="border rounded-xl p-3"><option value="">Buy / Rent</option><option>For Sale</option><option>For Rent</option></select>
+<button onclick="searchProp()" class="bg-navy text-white font-bold rounded-xl p-3">Search Properties</button>
+</div>
+<p id="searchResult" class="mt-3 font-semibold text-gold"></p>
+</div>
+</section>
+
+<!-- STATS -->
+<section class="max-w-7xl mx-auto px-4 -mt-8 relative z-10">
+<div class="bg-white dark:bg-slate-900 shadow-xl rounded-2xl grid grid-cols-2 md:grid-cols-4 text-center py-8 gap-6">
+<div><p class="font-serif text-3xl font-bold text-gold">5.0★</p><p class="text-sm">Google Rating</p></div>
+<div><p class="font-serif text-3xl font-bold text-gold">100%</p><p class="text-sm">Honest Service</p></div>
+<div><p class="font-serif text-3xl font-bold text-gold">Lagos</p><p class="text-sm">Satellite • Festac</p></div>
+<div><p class="font-serif text-3xl font-bold text-gold">8 AM</p><p class="text-sm">Open Daily</p></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="max-w-7xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-12 items-center">
+<img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200" class="rounded-3xl shadow-xl h-[420px] w-full object-cover">
+<div>
+<p class="text-gold font-extrabold tracking-widest">ABOUT KASH HOMES</p>
+<h2 class="font-serif text-4xl md:text-5xl font-bold mt-3">Provided what was required, was honest and exceeded expectations.</h2>
+<p class="mt-5 text-slate-600 dark:text-slate-300">That's how our clients describe us. Based at 54 Olasanoye Street, Satellite Town, Kash Homes is a commercial real estate agency built on trust, clear communication and delivering exactly what you asked for.</p>
+<ul class="mt-6 space-y-3 font-semibold">
+<li>✅ Verified properties & clear documentation</li>
+<li>✅ No hidden charges, honest advice</li>
+<li>✅ Fast response on call & WhatsApp</li>
+<li>✅ Inspection booking made easy</li>
+</ul>
+<a href="#contact" class="inline-block mt-8 bg-navy text-white px-7 py-3.5 rounded-full font-bold">Talk To Us Today</a>
+</div>
+</section>
+
+<!-- PROPERTIES -->
+<section id="properties" class="bg-slate-50 dark:bg-slate-900 py-20">
+<div class="max-w-7xl mx-auto px-4">
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div><p class="text-gold font-extrabold tracking-widest">FEATURED LISTINGS</p><h2 class="font-serif text-4xl font-bold mt-2">Properties Available</h2><p class="text-sm mt-2 opacity-70">Sample categories — contact us for current availability & exact prices.</p></div>
+<div class="flex gap-2 flex-wrap">
+<button onclick="filterProp('all')" class="px-4 py-2 bg-navy text-white rounded-full font-bold">All</button>
+<button onclick="filterProp('For Sale')" class="px-4 py-2 bg-white border rounded-full font-bold">For Sale</button>
+<button onclick="filterProp('For Rent')" class="px-4 py-2 bg-white border rounded-full font-bold">For Rent</button>
+<button onclick="filterProp('Commercial')" class="px-4 py-2 bg-white border rounded-full font-bold">Commercial</button>
+</div>
+</div>
+<div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10"></div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="max-w-7xl mx-auto px-4 py-20">
+<p class="text-gold font-extrabold tracking-widest text-center">WHAT WE DO</p>
+<h2 class="font-serif text-4xl font-bold text-center mt-2">Our Services</h2>
+<div class="grid md:grid-cols-3 gap-6 mt-12">
+<div class="border rounded-3xl p-8 hover:shadow-xl transition"><i class="fa fa-house text-4xl text-gold"></i><h3 class="font-bold text-xl mt-4">Property Sales</h3><p class="mt-2 opacity-75">Duplexes, flats, lands and commercial properties with verified titles.</p></div>
+<div class="border rounded-3xl p-8 hover:shadow-xl transition"><i class="fa fa-key text-4xl text-gold"></i><h3 class="font-bold text-xl mt-4">Rentals & Leasing</h3><p class="mt-2 opacity-75">Homes, shops, offices and warehouses for rent in prime Lagos locations.</p></div>
+<div class="border rounded-3xl p-8 hover:shadow-xl transition"><i class="fa fa-building text-4xl text-gold"></i><h3 class="font-bold text-xl mt-4">Property Management</h3><p class="mt-2 opacity-75">We manage your property, tenants and rent collection professionally.</p></div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="bg-navy text-white py-20">
+<div class="max-w-7xl mx-auto px-4">
+<h2 class="font-serif text-4xl font-bold text-center">⭐ 5.0 — What Clients Say</h2>
+<div class="grid md:grid-cols-3 gap-6 mt-12">
+<div class="bg-white/10 p-7 rounded-3xl"><p class="text-gold text-xl">★★★★★</p><p class="mt-3">"Provided what was required, was honest and exceeded my expectations. Great doing business with them."</p><p class="mt-5 font-bold">ekanem imoh</p><p class="text-sm opacity-70">Google Review</p></div>
+<div class="bg-white/10 p-7 rounded-3xl"><p class="text-gold text-xl">★★★★★</p><p class="mt-3">"Wonderful"</p><p class="mt-5 font-bold">Enezigha divine</p><p class="text-sm opacity-70">Google Review</p></div>
+<div class="bg-white/10 p-7 rounded-3xl"><p class="text-gold text-xl">★★★★★</p><p class="mt-3">Rated 5 stars for trusted and honest real estate service in Satellite Town.</p><p class="mt-5 font-bold">ani kingsley</p><p class="text-sm opacity-70">Google Review</p></div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="max-w-7xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10">
+<div>
+<p class="text-gold font-extrabold tracking-widest">GET IN TOUCH</p>
+<h2 class="font-serif text-4xl font-bold mt-2">Visit Kash Homes</h2>
+<div class="mt-7 space-y-4 font-semibold">
+<p><i class="fa fa-location-dot text-gold"></i> 54 Olasanoye St, Satellite Town, Lagos 102102</p>
+<p><i class="fa fa-phone text-gold"></i> <a href="tel:+2348062292260">0806 229 2260</a></p>
+<p><i class="fa fa-clock text-gold"></i> Opens 8:00 AM</p>
+<p><i class="fa fa-map-pin text-gold"></i> Plus Code: C7W8+8G Lagos</p>
+</div>
+<iframe class="w-full h-64 rounded-3xl mt-7 border" loading="lazy" src="https://www.google.com/maps?q=Kash+Homes+54+Olasanoye+St+Satellite+Town+Lagos&output=embed"></iframe>
+</div>
+<form onsubmit="sendWA(event)" class="bg-slate-50 dark:bg-slate-900 p-7 rounded-3xl shadow">
+<h3 class="font-serif text-2xl font-bold">Request a Property</h3>
+<input id="name" required placeholder="Your Name" class="w-full border rounded-xl p-3.5 mt-5 dark:bg-slate-800">
+<input id="phone" required placeholder="Phone / WhatsApp Number" class="w-full border rounded-xl p-3.5 mt-3 dark:bg-slate-800">
+<select id="want" class="w-full border rounded-xl p-3.5 mt-3 dark:bg-slate-800"><option>I want to Buy</option><option>I want to Rent</option><option>I want to Sell</option><option>Property Management</option></select>
+<textarea id="msg" placeholder="Tell us location, budget, type of property..." class="w-full border rounded-xl p-3.5 mt-3 h-28 dark:bg-slate-800"></textarea>
+<button class="w-full bg-green-600 text-white font-extrabold py-4 rounded-xl mt-4"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+</form>
+</section>
+
+<footer class="bg-navy text-white py-10 text-center px-4">
+<p class="font-serif text-2xl font-bold">KASH HOMES</p>
+<p class="opacity-75 mt-2">54 Olasanoye St, Satellite Town, Lagos • 0806 229 2260</p>
+<p class="text-sm opacity-60 mt-4">© 2026 Kash Homes. All rights reserved. Website by Beluxe Creatives.</p>
+</footer>
+
+<!-- FLOATING -->
+<a href="https://wa.me/2348062292260?text=Hello%20Kash%20Homes" target="_blank" class="fixed bottom-5 right-5 z-50 w-14 h-14 bg-green-500 text-white rounded-full grid place-items-center text-3xl shadow-2xl"><i class="fab fa-whatsapp"></i></a>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-24 right-6 z-50 w-11 h-11 bg-navy text-gold rounded-full shadow-xl"><i class="fa fa-arrow-up"></i></button>
+
+<!-- CHATBOT -->
+<button onclick="document.getElementById('chat').classList.toggle('hidden')" class="fixed bottom-5 left-5 z-50 bg-navy text-white px-5 py-3.5 rounded-full font-bold shadow-2xl">💬 Chat with Kash</button>
+<div id="chat" class="hidden fixed bottom-20 left-5 z-50 w-[320px] max-w-[90vw] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border">
+<div class="bg-navy text-white p-4 font-bold">Kash Assistant <span class="block text-xs font-normal opacity-75">Typically replies instantly</span></div>
+<div id="chatBox" class="p-4 h-64 overflow-y-auto space-y-3 text-sm">
+<div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-2xl">Hello 👋 Welcome to Kash Homes. Are you looking to buy, rent, or sell a property?</div>
+</div>
+<div class="p-3 flex gap-2 border-t">
+<input id="chatInput" onkeypress="if(event.key=='Enter')chatReply()" placeholder="Type message..." class="flex-1 border rounded-full px-4 py-2 dark:bg-slate-800">
+<button onclick="chatReply()" class="bg-gold px-4 rounded-full font-bold">Send</button>
+</div>
+</div>
+
+<script>
+const props=[
+{title:"Luxury Duplex",area:"Satellite Town",deal:"For Sale",type:"Duplex",img:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900"},
+{title:"Modern Flat",area:"Festac Town",deal:"For Rent",type:"Flat",img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900"},
+{title:"Commercial Property",area:"Amuwo Odofin",deal:"Commercial",type:"Commercial",img:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900"},
+{title:"Family Home",area:"Satellite Town",deal:"For Sale",type:"Duplex",img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900"},
+{title:"Office Space",area:"Lagos",deal:"For Rent",type:"Commercial",img:"https://images.unsplash.com/photo-1497366216548-37526070297c?w=900"},
+{title:"Land Available",area:"Amuwo Odofin",deal:"For Sale",type:"Land",img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900"},
+];
+function render(list){
+document.getElementById('grid').innerHTML=list.map(p=>`
+<article class="card bg-white dark:bg-slate-950 rounded-3xl overflow-hidden shadow hover:shadow-2xl transition">
+<div class="overflow-hidden relative"><img src="${p.img}" class="h-56 w-full object-cover"><span class="absolute top-3 left-3 bg-gold text-navy text-xs font-extrabold px-3 py-1.5 rounded-full">${p.deal}</span></div>
+<div class="p-5"><h3 class="font-bold text-lg">${p.title}</h3><p class="text-sm opacity-70"><i class="fa fa-location-dot text-gold"></i> ${p.area}, Lagos • ${p.type}</p>
+<p class="font-extrabold text-navy dark:text-gold mt-3">Price on Request</p>
+<a target="_blank" href="https://wa.me/2348062292260?text=${encodeURIComponent('Hello Kash Homes, I am interested in '+p.title+' in '+p.area)}" class="block text-center mt-4 bg-navy text-white font-bold py-3 rounded-full">Enquire on WhatsApp</a></div></article>`).join('')||'<p class="font-bold">No property found. Chat us on WhatsApp, we have more options.</p>';
+}
+render(props);
+function filterProp(f){render(f=='all'?props:props.filter(p=>p.deal==f||p.type==f))}
+function searchProp(){
+let t=document.getElementById('type').value,a=document.getElementById('area').value,d=document.getElementById('deal').value;
+let r=props.filter(p=>(!t||p.type==t)&&(!a||p.area==a)&&(!d||p.deal==d));
+render(r);document.getElementById('properties').scrollIntoView({behavior:'smooth'});
+document.getElementById('searchResult').textContent=r.length?r.length+' propert'+(r.length>1?'ies':'y')+' found below 👇':'No exact match — message us, we will find it for you.';
+}
+function sendWA(e){e.preventDefault();
+let text=`Hello Kash Homes,%0AName: ${name.value}%0APhone: ${phone.value}%0AI want: ${want.value}%0ADetails: ${msg.value}`;
+window.open('https://wa.me/2348062292260?text='+text,'_blank');}
+function chatReply(){
+let i=document.getElementById('chatInput'),v=i.value.trim();if(!v)return;
+let box=document.getElementById('chatBox');
+box.innerHTML+=`<div class="bg-gold/20 p-3 rounded-2xl ml-8">${v}</div>`;i.value='';
+let low=v.toLowerCase(),r="Thank you! For exact price and inspection, chat our team now: wa.me/2348062292260 or call 0806 229 2260.";
+if(low.includes('rent'))r="We have flats and commercial spaces for rent in Satellite Town & Festac. What area and budget?";
+else if(low.includes('buy')||low.includes('sale'))r="Great! We have duplexes, lands and commercial properties for sale. Which location do you prefer?";
+else if(low.includes('price')||low.includes('cost'))r="Prices depend on location and type. Tell me your budget and I'll connect you to the team on WhatsApp for current listings.";
+else if(low.includes('location')||low.includes('where'))r="We are at 54 Olasanoye St, Satellite Town, Lagos. Opens 8 AM.";
+else if(low.includes('hello')||low.includes('hi'))r="Hello! Do you want to buy, rent or sell?";
+setTimeout(()=>{box.innerHTML+=`<div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-2xl mr-8">${r}</div>`;box.scrollTop=box.scrollHeight},500);
+}
+window.onload=()=>setTimeout(()=>document.getElementById('preloader').style.display='none',600);
+</script>
+</body>
+</html>
