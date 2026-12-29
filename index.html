@@ -165,7 +165,7 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{serif:['"Playfair D
 <footer class="bg-navy text-white py-10 text-center px-4">
 <p class="font-serif text-2xl font-bold">KASH HOMES</p>
 <p class="opacity-75 mt-2">54 Olasanoye St, Satellite Town, Lagos • 0806 229 2260</p>
-<p class="text-sm opacity-60 mt-4">© 2026 Kash Homes. All rights reserved. Website by Beluxe Creatives.</p>
+<p class="text-sm opacity-60 mt-4">© 2026 Kash Homes. All rights reserved. Website by Chizzy_Concepts(owner).</p>
 </footer>
 
 <!-- FLOATING -->
@@ -177,7 +177,7 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{serif:['"Playfair D
 <div id="chat" class="hidden fixed bottom-20 left-5 z-50 w-[320px] max-w-[90vw] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border">
 <div class="bg-navy text-white p-4 font-bold">Kash Assistant <span class="block text-xs font-normal opacity-75">Typically replies instantly</span></div>
 <div id="chatBox" class="p-4 h-64 overflow-y-auto space-y-3 text-sm">
-<div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-2xl">Hello 👋 Welcome to Kash Homes. Are you looking to buy, rent, or sell a property?</div>
+<div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-2xl">Hello 👋 Welcome to Kash Homes. Are you looking to buy, rent, or sell a property or also talk to someone?</div>
 </div>
 <div class="p-3 flex gap-2 border-t">
 <input id="chatInput" onkeypress="if(event.key=='Enter')chatReply()" placeholder="Type message..." class="flex-1 border rounded-full px-4 py-2 dark:bg-slate-800">
@@ -217,12 +217,12 @@ function chatReply(){
 let i=document.getElementById('chatInput'),v=i.value.trim();if(!v)return;
 let box=document.getElementById('chatBox');
 box.innerHTML+=`<div class="bg-gold/20 p-3 rounded-2xl ml-8">${v}</div>`;i.value='';
-let low=v.toLowerCase(),r="Thank you! For exact price and inspection, chat our team now: wa.me/2348062292260 or call 0806 229 2260.";
+let low=v.toLowerCase(),r="Thank you! For exact price and inspection, chat our team now: https://wa.me/2348062292260 or call 0806 229 2260.";
 if(low.includes('rent'))r="We have flats and commercial spaces for rent in Satellite Town & Festac. What area and budget?";
 else if(low.includes('buy')||low.includes('sale'))r="Great! We have duplexes, lands and commercial properties for sale. Which location do you prefer?";
 else if(low.includes('price')||low.includes('cost'))r="Prices depend on location and type. Tell me your budget and I'll connect you to the team on WhatsApp for current listings.";
 else if(low.includes('location')||low.includes('where'))r="We are at 54 Olasanoye St, Satellite Town, Lagos. Opens 8 AM.";
-else if(low.includes('hello')||low.includes('hi'))r="Hello! Do you want to buy, rent or sell?";
+else if(low.includes('hello')||low.includes('hi'))r="Hello! Do you want to buy, rent or sell? or speak to someone?";
 setTimeout(()=>{box.innerHTML+=`<div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-2xl mr-8">${r}</div>`;box.scrollTop=box.scrollHeight},500);
 }
 window.onload=()=>setTimeout(()=>document.getElementById('preloader').style.display='none',600);
